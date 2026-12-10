@@ -16,7 +16,7 @@ export const FloatingPetals: React.FC = () => {
   const [petals, setPetals] = useState<Petal[]>([]);
 
   useEffect(() => {
-    const colors = ['#991B1B', '#B91C1C', '#DC2626', '#EF4444', '#7F1D1D'];
+    const colors = ['#B8913A', '#C9A24D', '#DCC48A', '#A67C2E', '#E8D5A3'];
     const newPetals = Array.from({ length: 8 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,

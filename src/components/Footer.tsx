@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           </svg>
 
           {/* Central Logo Disk */}
-          <div className="absolute inset-[3rem] bg-white rounded-full shadow-[0_10px_30px_rgba(70,130,180,0.1)] flex flex-col items-center justify-center border-[4px] sm:border-[5px] border-brand-primary/30 group-hover:scale-110 group-hover:border-brand-primary/50 transition-all duration-700 ease-out z-10">
+          <div className="absolute inset-[3rem] bg-white rounded-full shadow-[0_10px_30px_rgba(184,145,58,0.1)] flex flex-col items-center justify-center border-[4px] sm:border-[5px] border-brand-primary/30 group-hover:scale-110 group-hover:border-brand-primary/50 transition-all duration-700 ease-out z-10">
             <Heart className="w-4 h-4 text-brand-pink mb-0.5 fill-brand-pink/20 animate-pulse" />
             <span className="font-display text-3xl text-brand-primary drop-shadow-sm leading-none tracking-tighter">L<span className="text-lg font-serif italic mx-0.5 text-stone-400">&</span>N</span>
           </div>

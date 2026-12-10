@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
             <span className="text-stone-900">Dayan</span>
           </h1>
           <motion.div
-            className="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-brand-primary-light to-transparent mx-auto mt-4 mb-8 shadow-[0_0_20px_rgba(70,130,180,0.8)]"
+            className="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-brand-primary-light to-transparent mx-auto mt-4 mb-8 shadow-[0_0_20px_rgba(184,145,58,0.8)]"
             initial={{ width: 0 }}
             animate={{ width: 96 }}
             transition={{ delay: 2, duration: 1 }}

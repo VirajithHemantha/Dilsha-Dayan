@@ -6,31 +6,31 @@
   --font-sans: "Inter", sans-serif;
   --font-display: "Cormorant Garamond", serif;
 
-  --color-brand-gold: #8F9779;
-  --color-brand-gold-light: #C0C8AD;
-  --color-brand-gold-deep: #6B7258;
+  --color-brand-gold: #B8913A;
+  --color-brand-gold-light: #DCC48A;
+  --color-brand-gold-deep: #8C6A22;
   
-  --color-brand-primary: #8F9779; /* Sage Green */
-  --color-brand-primary-light: #C0C8AD; /* Light Sage */
-  --color-brand-primary-deep: #6B7258; /* Deep Sage */
-  --color-brand-primary-muted: #A3A894; /* Muted Sage */
+  --color-brand-primary: #B8913A; /* Gold */
+  --color-brand-primary-light: #DCC48A; /* Light Gold */
+  --color-brand-primary-deep: #8C6A22; /* Deep Gold */
+  --color-brand-primary-muted: #CDB27A; /* Muted Gold */
   
-  --color-brand-champagne: #F4F6F0; /* Sage White */
-  --color-brand-ivory: #FFFFFF; /* Pure White */
-  --color-brand-pink: #8F9779; /* Sage accent */
+  --color-brand-champagne: #FBF7EE; /* Warm Cream */
+  --color-brand-ivory: #FFFDF8; /* Ivory */
+  --color-brand-pink: #B8913A; /* Gold accent */
   --color-brand-white: #FFFFFF;
-  --color-brand-accent: #8F9779; /* Sage Accent */
-  --color-brand-dark: #2A2F23; /* Dark Sage/Black */
+  --color-brand-accent: #B8913A; /* Gold Accent */
+  --color-brand-dark: #2B2418; /* Deep Espresso */
 
   /* Church Theme */
-  --color-church-primary: #8F9779;
-  --color-church-light: #C0C8AD;
-  --color-church-bg: #FFFFFF;
+  --color-church-primary: #B8913A;
+  --color-church-light: #DCC48A;
+  --color-church-bg: #FFFDF8;
   
   /* Poruwa Theme */
-  --color-poruwa-primary: #8F9779;
-  --color-poruwa-light: #C0C8AD;
-  --color-poruwa-bg: #F4F6F0;
+  --color-poruwa-primary: #B8913A;
+  --color-poruwa-light: #DCC48A;
+  --color-poruwa-bg: #FBF7EE;
 
   /* Homecoming Theme */
   --color-homecoming-primary: #800020;
