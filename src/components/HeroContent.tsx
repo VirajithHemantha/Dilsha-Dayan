@@ -1,3 +1,4 @@
+import { weddingDateShort } from '../wedding';
 import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
@@ -17,15 +18,7 @@ export const HeroContent: React.FC = () => {
       <CornerFlowers position="all" opacity={0.8} scale={1.8} />
       {/* Background Image with Elegant Overlays */}
       <div className="absolute inset-0 z-0 bg-brand-ivory overflow-hidden">
-        <video
-          src="/give_beautiful_live_video_202604291917.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-white/45" />
         <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 via-transparent to-brand-primary/5" />
         <div className="absolute inset-0 bg-brand-primary/5 mix-blend-multiply" />
       </div>
@@ -51,12 +44,17 @@ export const HeroContent: React.FC = () => {
 
           <div className="relative mb-12 w-full flex justify-center">
             <h1 className="relative text-6xl sm:text-8xl lg:text-9xl font-display text-stone-800 leading-tight drop-shadow-sm">
-              Loshani <br className="sm:hidden" />
+              Dilsha <br className="sm:hidden" />
               <span className="text-stone-900 italic font-light mx-4 sm:mx-8 text-5xl sm:text-7xl lg:text-8xl inline-block -translate-y-2 sm:-translate-y-4">&</span>
               <br className="sm:hidden" />
-              Nuwan
+              Dayan
             </h1>
           </div>
+
+          <p className="mb-6 px-4 text-center font-serif italic text-stone-700">
+            “Love yesterday, today and forever”
+            <cite className="mt-1 block">Jeremiah 31:3</cite>
+          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
             <div className="hidden sm:block h-[1px] w-24 bg-gradient-to-r from-transparent to-brand-primary/40" />
@@ -72,7 +70,7 @@ export const HeroContent: React.FC = () => {
             <div className="relative px-4 sm:px-16 py-4 sm:py-6 bg-white/70 backdrop-blur-lg border border-brand-primary/50 rounded-full shadow-[0_8px_30px_rgba(70,130,180,0.1)] flex items-center justify-center">
               <span className="relative text-xl sm:text-4xl font-serif text-brand-primary tracking-[0.1em] sm:tracking-[0.3em] font-medium drop-shadow-sm flex items-center gap-2 sm:gap-4 whitespace-nowrap">
                 <Sparkles className="w-4 h-4 text-brand-primary-light" />
-                19 . 09 . 2026
+                {weddingDateShort}
                 <Sparkles className="w-4 h-4 text-brand-primary-light" />
               </span>
             </div>

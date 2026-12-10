@@ -1,5 +1,7 @@
+import { weddingDateShort } from '../wedding';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Heart } from 'lucide-react';
 import { FloatingPetals } from './FloatingPetals';
 
 interface EnvelopeProps {
@@ -87,10 +89,10 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                 <div className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent via-[#cccccc] to-transparent mx-auto my-3 sm:my-5" />
 
                 <p className="text-[8px] sm:text-[11px] font-sans tracking-[0.3em] sm:tracking-[0.5em] uppercase text-[#5c6b8a] mb-2 sm:mb-3 font-bold leading-none">
-                  Request the honor of your presence
+                  Request the honour of your presence
                 </p>
                 <p className="text-base sm:text-2xl font-serif text-[#4a5770] tracking-[0.2em] mt-1 drop-shadow-sm leading-none font-semibold">
-                  20 • 08 • 2026
+                  {weddingDateShort}
                 </p>
               </motion.div>
 

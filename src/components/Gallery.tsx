@@ -4,15 +4,12 @@ import { X, ZoomIn } from 'lucide-react';
 
 // w / h = real pixel size of each photo, so every frame matches its image exactly
 const images = [
-  { id: 1, url: '/1.jpg', w: 605, h: 1058, title: 'The Beginning' },
-  { id: 2, url: '/3.jpg', w: 1066, h: 1600, title: 'Our Journey' },
-  { id: 3, url: '/10.jpg', w: 516, h: 1066, title: 'Sweet Moments' },
-  { id: 4, url: '/5.jpg', w: 1066, h: 1600, title: 'A Thousand Words' },
-  { id: 5, url: '/6.jpg', w: 1138, h: 1600, title: 'Endless Love' },
-  { id: 6, url: '/7.jpg', w: 1066, h: 1600, title: 'Forever Together' },
-  { id: 7, url: '/8.jpg', w: 1066, h: 1600, title: 'Unbreakable Bond' },
-  { id: 8, url: '/11.jpg', w: 1092, h: 1600, title: 'Hand in Hand' },
-  { id: 9, url: '/9.jpg', w: 1066, h: 1600, title: 'Ever After' },
+  { id: 1, url: '/sample/beach-embrace.jpg', w: 1067, h: 1600, title: 'The Beginning' },
+  { id: 2, url: '/sample/bridge.jpg', w: 1600, h: 1067, title: 'Our Journey' },
+  { id: 3, url: '/sample/forest.jpg', w: 1067, h: 1600, title: 'Sweet Moments' },
+  { id: 4, url: '/sample/waterfall.jpg', w: 1600, h: 1067, title: 'Endless Love' },
+  { id: 5, url: '/sample/forehead.jpg', w: 1122, h: 1600, title: 'Forever Together' },
+  { id: 6, url: '/sample/beach-shore.jpg', w: 1600, h: 952, title: 'Ever After' },
 ];
 
 const FALLBACK = 'https://images.unsplash.com/photo-1519225421980-715cb02151ff?q=80&w=800&auto=format&fit=crop';

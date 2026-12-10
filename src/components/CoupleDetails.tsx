@@ -24,8 +24,8 @@ export const CoupleDetails: React.FC = () => {
         >
           <div className="mb-4 flex flex-col items-center">
             <span className="text-brand-primary uppercase tracking-[0.4em] text-xs sm:text-sm font-bold mb-4 block">The Groom</span>
-            <h3 className="text-6xl sm:text-7xl lg:text-8xl font-display text-stone-800 drop-shadow-sm mb-3">Nuwan</h3>
-            <p className="text-stone-500/90 font-serif italic text-lg sm:text-xl max-w-lg text-center">Son of Mr Ariyarathna and the late Mrs Ariyarathna</p>
+            <h3 className="text-6xl sm:text-7xl lg:text-8xl font-display text-stone-800 drop-shadow-sm mb-3">Dayan</h3>
+            <p className="text-stone-500/90 font-serif italic text-lg sm:text-xl max-w-lg text-center">Son of Mr. Janaka Wickramasinghe and the late Mrs. Padma Wickramasinghe</p>
           </div>
         </motion.div>
 
@@ -39,8 +39,8 @@ export const CoupleDetails: React.FC = () => {
         >
           <div className="mb-4 flex flex-col items-center">
             <span className="text-brand-primary uppercase tracking-[0.4em] text-xs sm:text-sm font-bold mb-4 block">The Bride</span>
-            <h3 className="text-6xl sm:text-7xl lg:text-8xl font-display text-stone-800 drop-shadow-sm mb-3">Loshani</h3>
-            <p className="text-stone-500/90 font-serif italic text-lg sm:text-xl max-w-lg text-center">Daughter of Mr Fernando and the late Mrs Fernando</p>
+            <h3 className="text-6xl sm:text-7xl lg:text-8xl font-display text-stone-800 drop-shadow-sm mb-3">Dilsha</h3>
+            <p className="text-stone-500/90 font-serif italic text-lg sm:text-xl max-w-lg text-center">Daughter of Mr. Sarath Rosa and Mrs. Manohari Silva</p>
           </div>
         </motion.div>
 

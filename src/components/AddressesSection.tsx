@@ -1,117 +1,161 @@
+import { church, reception } from '../wedding';
 import React from 'react';
 import { motion } from 'motion/react';
-import { MapPin, Navigation } from 'lucide-react';
+import { Church, Wine, MapPin, ArrowUpRight, Sparkles } from 'lucide-react';
+
+const venues = [
+  {
+    id: 'church',
+    numeral: 'I',
+    icon: Church,
+    title: 'Holy Mass',
+    ...church,
+  },
+  {
+    id: 'reception',
+    numeral: 'II',
+    icon: Wine,
+    title: 'Wedding Reception',
+    ...reception,
+  },
+];
+
+const palette = [
+  { name: 'Sage', color: '#8F9779' },
+  { name: 'Ivory', color: '#FFFDF7' },
+  { name: 'Champagne', color: '#E8DCC4' },
+  { name: 'Dusty Rose', color: '#D8B4A6' },
+];
+
+const Ornament: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div className={`flex items-center justify-center gap-3 ${className}`}>
+    <div className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-brand-champagne/50" />
+    <div className="w-1.5 h-1.5 rotate-45 border border-brand-champagne/70" />
+    <div className="w-2.5 h-2.5 rotate-45 bg-brand-champagne/80" />
+    <div className="w-1.5 h-1.5 rotate-45 border border-brand-champagne/70" />
+    <div className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-brand-champagne/50" />
+  </div>
+);
 
 export const AddressesSection: React.FC = () => {
-  
-  const handleGetDirections = (url: string) => {
-    window.open(url, '_blank');
-  };
-
-  const addressesData = [
-    {
-      id: 'church',
-      title: 'Holy Mass',
-      name: 'St. Mary’s Church',
-      address: 'Negombo',
-      url: 'https://maps.app.goo.gl/Cpxma34yDcjZ4bjT9'
-    },
-    {
-      id: 'reception',
-      title: 'Wedding Reception',
-      name: 'Jetwing Blue',
-      address: 'Negombo',
-      url: 'https://maps.app.goo.gl/HXY6Uqgi982n5ZAKA'
-    }
-  ];
-
   return (
-    <div className="w-full flex justify-center bg-brand-ivory">
-      <div className="w-full bg-brand-dark text-white px-6 py-16 flex flex-col items-center shadow-md rounded-3xl relative overflow-hidden">
-        
-        {/* Rich dark overlay background image as pictured (wood, brick, mansion walls lit by gold) */}
-        <div className="absolute inset-0 z-0 opacity-25">
-          <img 
-            src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800"
-            alt="Mansion Dining Room Backdrop"
-            className="w-full h-full object-cover filter mix-blend-overlay scale-105"
-            referrerPolicy="no-referrer"
-          />
-        </div>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[3rem] bg-brand-dark text-white px-5 sm:px-12 py-16 sm:py-24 shadow-2xl">
+        {/* Ambient glows */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-brand-primary/25 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-brand-primary-light/15 blur-[120px] rounded-full pointer-events-none" />
+        {/* Inset hairline frame */}
+        <div className="absolute inset-3 sm:inset-5 rounded-[1.6rem] sm:rounded-[2.5rem] border border-brand-champagne/15 pointer-events-none" />
 
-        {/* Ambient overlay vignette */}
-        <div className="absolute inset-0 bg-brand-dark/90 z-0 pointer-events-none" />
-
-        {/* Section Heading inside the dark frame */}
+        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-10 z-10"
+          transition={{ duration: 1 }}
+          className="relative z-10 text-center mb-14 sm:mb-20"
         >
-          <h2 className="font-display font-light text-3xl sm:text-4xl text-brand-champagne leading-none tracking-[0.25em] uppercase">
-            ADDRESSES
+          <span className="block font-sans text-[10px] sm:text-[11px] tracking-[0.5em] uppercase text-brand-primary-light mb-5">
+            The Venues
+          </span>
+          <h2 className="font-display text-5xl sm:text-7xl text-brand-champagne leading-none">
+            Where <span className="italic font-light text-brand-primary-light">to</span> Find Us
           </h2>
-          <div className="w-8 h-[1px] bg-brand-champagne/40 mx-auto mt-4" />
+          <Ornament className="mt-8" />
         </motion.div>
 
-        {/* Addresses list with delicate sparkles and elegant diamond line connectors */}
-        <div className="w-full px-4 sm:px-12 max-w-2xl space-y-8 z-10 relative">
-          
-          {addressesData.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="flex gap-4 relative group"
-            >
-              {/* Elegant sparkling diamond connector mark */}
-              <div className="flex flex-col items-center">
-                <div className="w-2.5 h-2.5 bg-brand-champagne rotate-45 flex-shrink-0 animate-pulse" />
-                {index !== addressesData.length - 1 && (
-                  <div className="w-[1px] h-20 bg-brand-champagne/20 mt-2" />
-                )}
-              </div>
-              
-              <div className="text-left flex-1 -mt-1.5 pb-2">
-                <span className="font-serif italic text-lg text-brand-champagne font-medium block">
-                  {item.title}
-                </span>
-                <strong className="font-serif text-sm block mt-0.5 font-semibold text-white/95">
-                  {item.name}
-                </strong>
-                <p className="font-serif text-xs leading-relaxed text-brand-champagne/70 font-light mt-1">
-                  {item.address}
-                </p>
-                
-                <button
-                  onClick={() => handleGetDirections(item.url)}
-                  id={`btn-nav-${item.id}`}
-                  className="mt-2.5 flex items-center gap-1 text-[10px] uppercase font-sans tracking-widest text-brand-champagne hover:text-white transition-colors duration-300 font-semibold cursor-pointer"
-                >
-                  <Navigation className="w-3 h-3 text-brand-champagne" />
-                  Get Directions
-                </button>
-              </div>
-            </motion.div>
-          ))}
+        {/* Venue cards */}
+        <div className="relative z-10 grid md:grid-cols-2 gap-14 md:gap-10 lg:gap-16 max-w-4xl mx-auto">
+          {venues.map((venue, index) => {
+            const Icon = venue.icon;
+            return (
+              <motion.article
+                key={venue.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: index * 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative flex flex-col items-center text-center"
+              >
+                {/* Arched photo */}
+                <div className="relative w-64 sm:w-72">
+                  <div className="absolute -inset-3 rounded-t-full border border-brand-champagne/25 transition-transform duration-700 group-hover:-translate-y-1" />
+                  <div className="relative aspect-square rounded-t-full overflow-hidden border-4 border-brand-champagne/90 shadow-2xl">
+                    <Icon aria-hidden="true" className="absolute inset-0 m-auto h-20 w-20 text-brand-champagne/70" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/10 to-transparent" />
+                    <span className="absolute bottom-4 inset-x-0 font-display italic text-4xl text-brand-champagne/90">
+                      {venue.numeral}
+                    </span>
+                  </div>
+                  {/* Icon medallion */}
+                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-brand-dark border border-brand-champagne/40 flex items-center justify-center shadow-xl">
+                    <div className="absolute inset-1 rounded-full border border-brand-champagne/15" />
+                    <Icon className="w-5 h-5 text-brand-champagne" />
+                  </div>
+                </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-12 text-center border-t border-brand-champagne/20 pt-8"
-          >
-            <h3 className="font-serif text-brand-champagne italic text-xl mb-2">Dress Code</h3>
-            <p className="font-sans text-xs tracking-widest uppercase text-white/80">Church Formal / Elegant Attire</p>
-          </motion.div>
+                {/* Details */}
+                <div className="mt-12">
+                  <span className="block font-sans text-[10px] tracking-[0.4em] uppercase text-brand-primary-light mb-3">
+                    {venue.title} · {venue.time}
+                  </span>
+                  <h3 className="font-display text-3xl sm:text-4xl text-white mb-3">{venue.name}</h3>
+                  <p className="flex items-center justify-center gap-1.5 font-serif italic text-sm text-brand-champagne/70 mb-7">
+                    <MapPin className="w-3.5 h-3.5" />
+                    {venue.address}
+                  </p>
+                  <a
+                    href={venue.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    id={`btn-nav-${venue.id}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-brand-champagne/40 text-brand-champagne text-[10px] tracking-[0.3em] uppercase font-semibold hover:bg-brand-champagne hover:text-brand-dark transition-all duration-500"
+                  >
+                    Get Directions
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              </motion.article>
+            );
+          })}
 
+          {/* Centre ampersand between cards (desktop) */}
+          <div className="hidden md:flex absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 font-display italic text-6xl text-brand-champagne/20 pointer-events-none select-none">
+            &amp;
+          </div>
         </div>
 
+        {/* Dress code */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="relative z-10 mt-20 sm:mt-24 max-w-xl mx-auto"
+        >
+          <div className="relative rounded-3xl border border-brand-champagne/20 bg-white/[0.04] backdrop-blur-sm px-6 sm:px-10 pt-12 pb-10 text-center">
+            <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-brand-dark border border-brand-champagne/40 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-brand-champagne" />
+            </div>
+            <h3 className="font-display italic text-3xl sm:text-4xl text-brand-champagne mb-2">Dress Code</h3>
+            <p className="font-sans text-[11px] tracking-[0.35em] uppercase text-white/80 mb-8">
+              Church Formal · Elegant Attire
+            </p>
+
+            <span className="block font-serif italic text-sm text-brand-champagne/60 mb-4">Suggested palette</span>
+            <div className="flex justify-center gap-4 sm:gap-6">
+              {palette.map((swatch) => (
+                <div key={swatch.name} className="flex flex-col items-center gap-2">
+                  <div
+                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-1 ring-brand-champagne/30 ring-offset-4 ring-offset-brand-dark shadow-lg"
+                    style={{ backgroundColor: swatch.color }}
+                  />
+                  <span className="font-sans text-[9px] tracking-[0.2em] uppercase text-white/60">{swatch.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );

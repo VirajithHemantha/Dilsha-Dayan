@@ -43,7 +43,7 @@ ${generatedLink}
 Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
 With love,
-❤️ Nuwan & Loshani`;
+❤️ Dilsha & Dayan`;
   };
 
   const handleCopyLink = async () => {

@@ -1,3 +1,4 @@
+import { weddingDateShort } from '../wedding';
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
@@ -48,9 +49,9 @@ export const Hero: React.FC = () => {
             Save the Date
           </motion.span>
           <h1 className="text-4xl sm:text-7xl font-display tracking-widest drop-shadow-[0_2px_15px_rgba(255,255,255,0.8)] mb-4">
-            <span className="text-stone-900">Nuwan</span>
+            <span className="text-stone-900">Dilsha</span>
             <span className="italic font-light text-brand-primary mx-4 sm:mx-6">&</span>
-            <span className="text-stone-900">Loshani</span>
+            <span className="text-stone-900">Dayan</span>
           </h1>
           <motion.div
             className="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-brand-primary-light to-transparent mx-auto mt-4 mb-8 shadow-[0_0_20px_rgba(70,130,180,0.8)]"
@@ -64,7 +65,7 @@ export const Hero: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 2.2, duration: 1 }}
           >
-            22 . 07 . 2026
+            {weddingDateShort}
           </motion.p>
           <motion.span
             className="text-[9px] sm:text-[10px] uppercase tracking-[0.4em] text-stone-800 font-medium mt-10 block drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]"
