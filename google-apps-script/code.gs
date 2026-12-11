@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = '1142ABNJVLxnSH7nUAf68-BjPh5CVTZX2ungN9ZRsHoA';
+const SPREADSHEET_ID = '1K2kPtjdU0WcTa0U1ovcYJ-7Ll82i7Y2YhViXTDz9gm4';
 const SHEET_NAMES = {
   rsvp: 'rsvp',
   wish: 'wish',
@@ -35,6 +35,23 @@ function doGet(e) {
 
   if (action === 'health') {
     return jsonResponse({ ok: true, service: 'wedding-forms', timestamp: new Date().toISOString() });
+  }
+
+  if (action === 'rsvps' || action === 'wishes') {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(action === 'rsvps' ? SHEET_NAMES.rsvp : SHEET_NAMES.wish);
+    if (!sheet || sheet.getLastRow() < 2) {
+      return jsonResponse({ ok: true, rows: [] });
+    }
+    const values = sheet.getDataRange().getValues();
+    const headers = values.shift();
+    const rows = values.map(function (row) {
+      const obj = {};
+      headers.forEach(function (h, i) {
+        obj[h] = row[i] instanceof Date ? row[i].toISOString() : row[i];
+      });
+      return obj;
+    });
+    return jsonResponse({ ok: true, rows: rows });
   }
 
   return jsonResponse({ ok: true, message: 'Use POST with sheet=rsvp|wish and payload=<json>' });

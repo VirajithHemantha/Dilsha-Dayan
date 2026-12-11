@@ -5,9 +5,18 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { submitToGoogleSheet } from '../googleSheets';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
 
+const getInvitedName = () => {
+  const params = new URLSearchParams(window.location.search);
+  const prefix = params.get('prefix')?.trim();
+  const name = params.get('name')?.trim();
+  if (!name) return '';
+  return prefix ? `${prefix} ${name}` : name;
+};
+
 export const RSVPForm: React.FC = () => {
+  const invitedName = getInvitedName();
   const [formData, setFormData] = useState({
-    fullName: '',
+    fullName: invitedName,
     guests: '1',
     dietaryNotes: '',
   });
@@ -39,7 +48,7 @@ export const RSVPForm: React.FC = () => {
       }
 
       setStatus('success');
-      setFormData({ fullName: '', guests: '1', dietaryNotes: '' });
+      setFormData({ fullName: invitedName, guests: '1', dietaryNotes: '' });
     } catch (error) {
       console.error('Error sending RSVP to Google Sheets: ', error);
       setStatus('error');

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { fetchRsvps, RsvpRow } from './googleSheets';
 import { motion } from 'motion/react';
-import { Copy, CheckCircle, Link as LinkIcon, ArrowRight, MessageSquare } from 'lucide-react';
+import { Copy, CheckCircle, Link as LinkIcon, ArrowRight, MessageSquare, Users, RefreshCw } from 'lucide-react';
 
 export const AdminPage: React.FC = () => {
   const [prefix, setPrefix] = useState('Mr. & Mrs.');
@@ -8,6 +9,33 @@ export const AdminPage: React.FC = () => {
   const [generatedLink, setGeneratedLink] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
+  const [rsvps, setRsvps] = useState<RsvpRow[]>([]);
+  const [rsvpLoading, setRsvpLoading] = useState(false);
+  const [rsvpError, setRsvpError] = useState('');
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+
+  const loadRsvps = useCallback(async () => {
+    setRsvpLoading(true);
+    try {
+      const rows = await fetchRsvps();
+      setRsvps(rows.reverse());
+      setRsvpError('');
+      setLastUpdated(new Date());
+    } catch (err) {
+      console.error('Failed to load RSVPs: ', err);
+      setRsvpError('Could not load RSVPs. Make sure the Apps Script is redeployed.');
+    } finally {
+      setRsvpLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadRsvps();
+    const id = setInterval(loadRsvps, 30000);
+    return () => clearInterval(id);
+  }, [loadRsvps]);
+
+  const totalGuests = rsvps.reduce((sum, r) => sum + r.guests, 0);
 
   const prefixes = [
     'Mr.',
@@ -67,7 +95,7 @@ With love,
   };
 
   return (
-    <div className="min-h-screen bg-brand-ivory flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-brand-ivory flex flex-col items-center justify-center gap-8 p-6 relative overflow-hidden">
       {/* Decorative ambient background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-brand-primary/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
       
@@ -190,6 +218,64 @@ With love,
             </motion.div>
           )}
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        className="glass p-8 sm:p-12 rounded-[2.5rem] border border-white/40 shadow-2xl relative w-full max-w-2xl bg-white/70 backdrop-blur-xl z-10"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <Users className="w-6 h-6 text-brand-primary" />
+            <h2 className="text-2xl sm:text-3xl font-display text-stone-800">RSVPs</h2>
+          </div>
+          <button
+            onClick={loadRsvps}
+            disabled={rsvpLoading}
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-brand-primary/30 text-brand-primary text-xs uppercase tracking-[0.1em] font-bold hover:bg-brand-primary/10 disabled:opacity-50"
+          >
+            <RefreshCw className={`w-4 h-4 ${rsvpLoading ? 'animate-spin' : ''}`} /> Refresh
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          <div className="bg-brand-primary/5 border border-brand-primary/20 rounded-2xl p-4 text-center">
+            <div className="text-3xl font-display text-stone-800">{rsvps.length}</div>
+            <div className="text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500">Responses</div>
+          </div>
+          <div className="bg-brand-primary/5 border border-brand-primary/20 rounded-2xl p-4 text-center">
+            <div className="text-3xl font-display text-stone-800">{totalGuests}</div>
+            <div className="text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500">Total Guests</div>
+          </div>
+        </div>
+
+        {rsvpError && <p className="text-red-600 text-sm mb-4">{rsvpError}</p>}
+
+        <div className="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
+          {rsvps.length === 0 && !rsvpLoading && !rsvpError && (
+            <p className="text-stone-500 font-serif text-center">No RSVPs yet.</p>
+          )}
+          {rsvps.map((r, i) => (
+            <div key={`${r.timestamp}-${i}`} className="bg-white/80 rounded-2xl border border-stone-200/60 p-4">
+              <div className="flex justify-between items-baseline gap-4">
+                <span className="font-serif text-lg text-stone-800">{r.fullName}</span>
+                <span className="text-sm font-bold text-brand-primary whitespace-nowrap">{r.guests} guest{r.guests === 1 ? '' : 's'}</span>
+              </div>
+              {r.dietaryNotes && <p className="text-sm text-stone-600 mt-1">{r.dietaryNotes}</p>}
+              {r.timestamp && (
+                <p className="text-[11px] text-stone-400 mt-1">{new Date(r.timestamp).toLocaleString()}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {lastUpdated && (
+          <p className="text-[11px] text-stone-400 text-center mt-4">
+            Auto-refreshes every 30s · Last updated {lastUpdated.toLocaleTimeString()}
+          </p>
+        )}
       </motion.div>
     </div>
   );
